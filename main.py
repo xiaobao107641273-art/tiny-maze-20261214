@@ -16,5 +16,5 @@ for cols, block in re.findall(r'\d+ (\d+)\n((?:[.#SE]+\n)+)', text):
             if 0 <= y < len(grid) and grid[y] != '#' and y not in dist:
                 dist[y] = dist[x] + 1
                 queue.append(y)
-    answers.append(str(dist.get(grid.find('S'), -1)))
+    answers+=str(dist.get(grid.find('S'),-1)),
 open('/output/' + path[7:-2] + 'out', 'w').write('\n'.join(answers))
