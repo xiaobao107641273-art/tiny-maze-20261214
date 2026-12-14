@@ -1,7 +1,7 @@
 from glob import*
 p,=glob('/input/*')
 t=open(p).read().split()[1:]
-o=''
+o=""
 while t:
  r,c=map(int,t[:2]);t=t[2:];g='#'.join(t[:r]);t=t[r:];q=[g.find('E')];d={q[0]:0}
  for x in q:
