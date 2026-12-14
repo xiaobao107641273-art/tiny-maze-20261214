@@ -1,7 +1,6 @@
 import os
 import re
 from collections import deque
-
 path = next(os.scandir('/input')).path
 text = open(path).read()
 answers = []
