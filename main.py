@@ -1,20 +1,11 @@
-import os
-import re
-from collections import deque
-path = next(os.scandir('/input')).path
-text = open(path).read()
-answers = []
-for cols, block in re.findall(r'\d+ (\d+)\n((?:[.#SE]+\n)+)', text):
-    width = int(cols) + 1
-    grid = block.replace('\n', '#')
-    start = grid.find('E')
-    dist = {start: 0}
-    queue = deque([start])
-    while queue:
-        x = queue.popleft()
-        for y in (x - 1, x + 1, x - width, x + width):
-            if 0 <= y < len(grid) and grid[y] != '#' and y not in dist:
-                dist[y] = dist[x] + 1
-                queue.append(y)
-    answers+=str(dist.get(grid.find('S'),-1)),
-open('/output/' + path[7:-2] + 'out', 'w').write('\n'.join(answers))
+from glob import*
+p,=glob('/input/*')
+t=open(p).read().split()[1:]
+o=''
+while t:
+ r,c=map(int,t[:2]);t=t[2:];g='#'.join(t[:r]);t=t[r:];q=[g.find('E')];d={q[0]:0}
+ for x in q:
+  for y in x-1,x+1,x-c-1,x+c+1:
+   if-1<y<len(g)and g[y]!='#'and y not in d:d[y]=d[x]+1;q+=[y]
+ o+=f"{d.get(g.find('S'),-1)}\n"
+open('/output/'+p[7:-2]+'out','w').write(o)
